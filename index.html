@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Way of Showing Love - A Square</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-hearts">
+                <div class="heart-loader">💕</div>
+                <div class="heart-loader">💖</div>
+                <div class="heart-loader">💝</div>
+            </div>
+            <h2 class="loading-text">Preparing something special for you...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts-bg" id="floatingHearts"></div>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">A²</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#journey" class="nav-link">Our Journey</a>
+                <a href="#songs" class="nav-link">Our Songs</a>
+                <a href="#photos" class="nav-link">Memories</a>
+                <a href="#chat" class="nav-link">Our Chats</a>
+                <a href="#reasons" class="nav-link">Why I Love You</a>
+                <a href="#spin" class="nav-link">Spin to Win</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secret Message Easter Egg -->
+    <div id="secretMessage" class="secret-message" onclick="revealSecret()">✨</div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">my way of showing love</h1>
+            <p class="hero-subtitle">From Amit to Anushka ❤️</p>
+            <div class="hero-decoration">
+                <div class="floating-heart">💕</div>
+                <div class="floating-heart">💖</div>
+                <div class="floating-heart">💝</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anniversary Countdown -->
+    <section class="anniversary-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Next Monthly Anniversary</h2>
+            <div class="anniversary-timer" id="anniversaryTimer">
+                <div class="anniversary-unit">
+                    <span class="anniversary-number" id="annivDays">0</span>
+                    <span class="anniversary-label">Days</span>
+                </div>
+                <div class="anniversary-unit">
+                    <span class="anniversary-number" id="annivHours">0</span>
+                    <span class="anniversary-label">Hours</span>
+                </div>
+                <div class="anniversary-unit">
+                    <span class="anniversary-number" id="annivMinutes">0</span>
+                    <span class="anniversary-label">Minutes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timer -->
+    <section id="journey" class="journey-section">
+        <div class="container">
+            <h2 class="section-title">Our Journey Together</h2>
+            <p class="journey-subtitle">Time we've been together since February 19, 2025</p>
+            <div class="timer-container">
+                <div class="timer-unit">
+                    <span class="timer-number" id="days">0</span>
+                    <span class="timer-label">Days</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="timer-number" id="hours">0</span>
+                    <span class="timer-label">Hours</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="timer-number" id="minutes">0</span>
+                    <span class="timer-label">Minutes</span>
+                </div>
+                <div class="timer-unit">
+                    <span class="timer-number" id="seconds">0</span>
+                    <span class="timer-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Timeline -->
+    <section class="memory-timeline-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Our Love Story Timeline</h2>
+            <div class="timeline" id="memoryTimeline">
+                <!-- Timeline items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Quotes Carousel -->
+    <section class="quotes-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Words of Love</h2>
+            <div class="quotes-carousel">
+                <div class="quote-display" id="quoteDisplay">
+                    <p class="quote-text" id="quoteText">"In your eyes, I found my home, in your heart, I found my love"</p>
+                </div>
+                <div class="quote-dots" id="quoteDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message of the Day -->
+    <section class="daily-message-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Today's Love Message</h2>
+            <div class="daily-message-card">
+                <p class="daily-message" id="dailyMessage">Today I'm grateful for your beautiful smile that brightens my world</p>
+                <div class="message-date" id="messageDate">October 12, 2025</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Songs Gallery -->
+    <section id="songs" class="songs-section">
+        <div class="container">
+            <h2 class="section-title">Our Favorite Songs</h2>
+            <p class="section-subtitle">The soundtrack to our love story</p>
+            <div class="songs-grid" id="songsGrid">
+                <!-- Songs will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="photos" class="photos-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Love Polaroids</h2>
+            <p class="section-subtitle">64 precious moments frozen in time</p>
+            <div class="photos-grid" id="photosGrid">
+                <!-- Photos will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Modal -->
+    <div id="photoModal" class="photo-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <button class="modal-nav modal-prev" id="modalPrev">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <button class="modal-nav modal-next" id="modalNext">
+                <i data-lucide="chevron-right"></i>
+            </button>
+            <div class="modal-counter" id="modalCounter">1 / 64</div>
+        </div>
+    </div>
+
+    <!-- Enhanced Love Calculator -->
+    <section class="enhanced-calculator-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Love Calculator 2.0</h2>
+            <div class="calculator-metrics">
+                <div class="metric-card">
+                    <h3>Emotional</h3>
+                    <div class="metric-bar">
+                        <div class="metric-fill" data-percentage="97"></div>
+                    </div>
+                    <span class="metric-score">97%</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Physical</h3>
+                    <div class="metric-bar">
+                        <div class="metric-fill" data-percentage="94"></div>
+                    </div>
+                    <span class="metric-score">94%</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Mental</h3>
+                    <div class="metric-bar">
+                        <div class="metric-fill" data-percentage="96"></div>
+                    </div>
+                    <span class="metric-score">96%</span>
+                </div>
+                <div class="metric-card">
+                    <h3>Spiritual</h3>
+                    <div class="metric-bar">
+                        <div class="metric-fill" data-percentage="98"></div>
+                    </div>
+                    <span class="metric-score">98%</span>
+                </div>
+            </div>
+            <button class="calculate-enhanced-btn" id="calculateEnhanced">Calculate Our Love!</button>
+        </div>
+    </section>
+
+    <!-- Virtual Kiss Counter -->
+    <section class="kiss-counter-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Virtual Kiss Counter</h2>
+            <div class="kiss-display">
+                <div class="kiss-count" id="kissCount">0</div>
+                <button class="kiss-button" id="kissButton">
+                    <span class="kiss-emoji">💋</span>
+                    Send Kiss
+                </button>
+            </div>
+            <div class="kiss-effects" id="kissEffects"></div>
+        </div>
+    </section>
+
+    <!-- Weather of Love -->
+    <section class="love-weather-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Weather of Love</h2>
+            <div class="weather-card">
+                <div class="weather-icon">☀️</div>
+                <div class="weather-forecast" id="loveWeather">Sunny with a chance of cuddles</div>
+                <button class="weather-refresh" id="weatherRefresh">Check Forecast</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Couple Achievements -->
+    <section class="achievements-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Our Achievements</h2>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Love Meter -->
+    <section class="love-meter-section">
+        <div class="container">
+            <h2 class="section-title glowing-text">Love Intensity Meter</h2>
+            <div class="love-meter-display">
+                <div class="meter-circle">
+                    <div class="meter-inner">
+                        <div class="meter-percentage" id="meterPercentage">95%</div>
+                        <div class="meter-label">LOVE LEVEL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Analysis -->
+    <section id="chat" class="chat-section">
+        <div class="container">
+            <h2 class="section-title">Our Chat Analysis</h2>
+            <p class="section-subtitle">15,847 messages of love &amp; laughter</p>
+            <div class="chat-stats">
+                <div class="stat-card">
+                    <div class="stat-number">15,847</div>
+                    <div class="stat-label">Total Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7,923</div>
+                    <div class="stat-label">Amit's Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7,924</div>
+                    <div class="stat-label">Anushka's Messages</div>
+                </div>
+            </div>
+            <div class="chat-additional-stats">
+                <div class="stat-section">
+                    <h3 class="stat-section-title">Top Emojis</h3>
+                    <div class="emoji-grid enhanced" id="emojiGrid">
+                        <!-- Emojis will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="stat-section">
+                    <h3 class="stat-section-title">Most Used Words</h3>
+                    <div class="words-list" id="wordsList">
+                        <!-- Words will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Reasons -->
+    <section id="reasons" class="reasons-section">
+        <div class="container">
+            <h2 class="section-title">Why I Love You</h2>
+            <p class="section-subtitle">Just a few of the countless reasons</p>
+            <div class="reasons-grid" id="reasonsGrid">
+                <!-- Reasons will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Spin to Win -->
+    <section id="spin" class="spin-section">
+        <div class="container">
+            <h2 class="section-title">Spin to Win</h2>
+            <p class="section-subtitle">Spin the wheel for a romantic prize!</p>
+            <div class="wheel-container">
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                <button class="spin-button" id="spinButton">
+                    <i data-lucide="rotate-cw"></i>
+                    Spin!
+                </button>
+            </div>
+            <div class="prize-display" id="prizeDisplay">
+                <!-- Prize result will be shown here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Compatibility Score -->
+    <section class="compatibility-section">
+        <div class="container">
+            <h2 class="section-title">Our Compatibility</h2>
+            <div class="compatibility-meter">
+                <div class="meter-container">
+                    <div class="meter-background">
+                        <div class="meter-fill" id="meterFill"></div>
+                    </div>
+                    <div class="meter-score" id="meterScore">0%</div>
+                </div>
+                <button class="calculate-button" id="calculateButton">
+                    Calculate Our Love Score!
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3 class="footer-title">Forever &amp; Always</h3>
+                <p class="footer-message">
+                    "In all the world, there is no heart for me like yours.<br>
+                    In all the world, there is no love for you like mine."
+                </p>
+                <div class="footer-signature">
+                    <span>With all my love,</span>
+                    <span class="signature">Amit ❤️</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
